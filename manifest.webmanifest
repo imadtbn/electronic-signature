@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "مولّد رمز QR والإمضاء المرئي",
+  "short_name": "مولّد QR",
+  "description": "إنشاء رموز QR والإمضاء المرئي محلياً داخل المتصفح.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#f3f7f4",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
