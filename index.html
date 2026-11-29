@@ -198,23 +198,36 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/css/site-shell.css">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">تجاوز إلى المحتوى الرئيسي</a>
   <div class="page">
-    <header class="topbar">
-      <div class="brand-mark" aria-hidden="true">QR</div>
-      <div>
-        <div class="brand-name">أدوات البيانات الشخصية</div>
-        <div class="brand-caption">إنشاء ومشاركة معلومات الاتصال</div>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" id="themeToggle" class="secondary" aria-label="تفعيل الوضع الداكن" aria-pressed="false">الوضع الداكن</button>
-        <button type="button" id="installButton" class="secondary" hidden>تثبيت التطبيق</button>
+    <header class="site-header">
+      <a class="site-brand" href="./index.html" aria-label="مولّد QR - الصفحة الرئيسية">
+        <span class="site-brand-mark" aria-hidden="true">QR</span>
+        <span>
+          <span class="site-brand-name">مولّد QR والإمضاء المرئي</span>
+          <span class="site-brand-caption">إنشاء ومشاركة معلومات الاتصال</span>
+        </span>
+      </a>
+      <div class="site-header-main">
+        <nav class="site-nav" aria-label="التنقل الرئيسي">
+          <a href="./index.html" aria-current="page">الرئيسية</a>
+          <a href="./privacy.html">سياسة الخصوصية</a>
+          <a href="./terms.html">شروط الاستخدام</a>
+        </nav>
+        <div class="site-header-actions">
+          <button type="button" id="themeToggle" class="secondary" aria-label="تفعيل الوضع الداكن" aria-pressed="false">الوضع الداكن</button>
+          <button type="button" id="installButton" class="secondary" hidden>تثبيت التطبيق</button>
+        </div>
       </div>
     </header>
+    <nav class="site-breadcrumbs" aria-label="مسار التنقل">
+      <ol><li><a href="./index.html">الرئيسية</a></li><li aria-current="page">مولّد رمز QR</li></ol>
+    </nav>
 
-    <section class="hero" aria-labelledby="pageTitle">
+    <section class="hero site-hero" aria-labelledby="pageTitle">
       <p class="eyebrow">مولّد رمز QR</p>
       <h1 id="pageTitle">حوّل بياناتك إلى رمز QR</h1>
       <p class="intro">أنشئ رمز QR واختر البيانات التي تريد مشاركتها، ثم عاين المحتوى قبل تنزيله بصيغ PNG وSVG أو PDF. يمكنك أيضاً رسم إمضاء مرئي اختياري، وتتم معالجة بياناتك داخل المتصفح.</p>
@@ -322,12 +335,25 @@
       <span><strong>تنبيه الخصوصية:</strong> تتم معالجة البيانات وإنشاء الرمز داخل متصفحك ولا يرسل كود النموذج قيم الحقول إلى خادم الموقع. قد يتلقى مزود استضافة الصفحة ومزود مكتبة QR بيانات اتصال تقنية عند تحميل الموارد، لكن لا تُرسل إليهما بيانات النموذج. يستطيع أي شخص مسح الرمز قراءة الحقول التي اخترتها. لا تضع معلومات سرية أو رقم هويتك الوطنية فيه.</span>
     </p>
 
-    <footer>
-      أداة مجانية لإنشاء رمز QR للبيانات الشخصية
-      <nav class="legal-links" aria-label="روابط قانونية">
-        <a href="./privacy.html">سياسة الخصوصية</a>
-        <a href="./terms.html">شروط الاستخدام</a>
-      </nav>
+    <footer class="site-footer">
+      <section aria-labelledby="footerAbout">
+        <h2 id="footerAbout">عن الأداة</h2>
+        <p>مولّد QR والإمضاء المرئي أداة مجانية لإنشاء رموز QR من البيانات التي تختارها، مع معاينة المحتوى وتصديره بصيغ PNG وSVG وPDF. تتم معالجة بيانات النموذج محلياً داخل المتصفح.</p>
+      </section>
+      <section aria-labelledby="footerLinks">
+        <h2 id="footerLinks">روابط سريعة ومفيدة</h2>
+        <ul>
+          <li><a href="./index.html">الصفحة الرئيسية – إنشاء QR</a></li>
+          <li><a href="./privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="./terms.html">شروط الاستخدام</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footerContact">
+        <h2 id="footerContact">الاتصال</h2>
+        <p>للاستفسارات أو الإبلاغ عن مشكلة تقنية، يمكنك التواصل عبر صفحة المشكلات في مستودع المشروع.</p>
+        <p><a href="https://github.com/imadtbn/electronic-signature/issues" target="_blank" rel="noopener noreferrer">التواصل والإبلاغ عن مشكلة</a></p>
+      </section>
+      <div class="site-footer-bottom">© 2026 مولّد QR والإمضاء المرئي. جميع الحقوق محفوظة.</div>
     </footer>
   </div>
 
