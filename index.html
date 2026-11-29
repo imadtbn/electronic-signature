@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="إنشاء رمز QR للبيانات الشخصية مجاناً">
   <meta name="twitter:description" content="أنشئ رمز QR وعاين البيانات المختارة قبل مشاركتها.">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5656416032906373" crossorigin="anonymous"></script>
   <style>
     :root {
       color-scheme: light;
@@ -233,6 +234,15 @@
       <p class="intro">أنشئ رمز QR واختر البيانات التي تريد مشاركتها، ثم عاين المحتوى قبل تنزيله بصيغ PNG وSVG أو PDF. يمكنك أيضاً رسم إمضاء مرئي اختياري، وتتم معالجة بياناتك داخل المتصفح.</p>
     </section>
 
+    <div class="ad-slot ad-slot-top" aria-label="إعلان">
+      <ins class="adsbygoogle"
+        style="display:block;width:100%"
+        data-ad-client="ca-pub-5656416032906373"
+        data-ad-slot="3143411927"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+    </div>
+
     <main class="workspace" id="mainContent">
       <section class="panel" aria-labelledby="formTitle">
         <h2 class="panel-heading" id="formTitle">بياناتك الشخصية</h2>
@@ -335,6 +345,14 @@
       <span><strong>تنبيه الخصوصية:</strong> تتم معالجة البيانات وإنشاء الرمز داخل متصفحك ولا يرسل كود النموذج قيم الحقول إلى خادم الموقع. قد يتلقى مزود استضافة الصفحة ومزود مكتبة QR بيانات اتصال تقنية عند تحميل الموارد، لكن لا تُرسل إليهما بيانات النموذج. يستطيع أي شخص مسح الرمز قراءة الحقول التي اخترتها. لا تضع معلومات سرية أو رقم هويتك الوطنية فيه.</span>
     </p>
 
+    <div class="ad-slot ad-slot-bottom" aria-label="إعلان">
+      <ins class="adsbygoogle"
+        style="display:block;width:100%"
+        data-ad-format="fluid"
+        data-ad-layout-key="-fr+57+4a-dc+8g"
+        data-ad-client="ca-pub-5656416032906373"
+        data-ad-slot="7867079394"></ins>
+    </div>
     <footer class="site-footer">
       <section aria-labelledby="footerAbout">
         <h2 id="footerAbout">عن الأداة</h2>
@@ -737,6 +755,66 @@
         downloadDataUrl(currentQRDataUrl, "personal-qr-code.png");
         setStatus("تم تجهيز ملف PNG للحفظ.", "success");
       });
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const adUnits = Array.from(document.querySelectorAll(".ad-slot .adsbygoogle"));
+      if (!adUnits.length) return;
+
+      const pending = new Set(adUnits);
+      const pushWhenReady = ins => {
+        if (!pending.has(ins) || ins.dataset.adAttempted === "true" || ins.dataset.adScheduled === "true") return;
+        const slot = ins.closest(".ad-slot");
+        if (!slot || !slot.isConnected || slot.getClientRects().length === 0) return;
+
+        const firstWidth = Math.floor(slot.getBoundingClientRect().width);
+        if (firstWidth < 1) return;
+        ins.dataset.adScheduled = "true";
+
+        requestAnimationFrame(() => {
+          const secondWidth = Math.floor(slot.getBoundingClientRect().width);
+          requestAnimationFrame(() => {
+            const stableWidth = Math.floor(slot.getBoundingClientRect().width);
+            if (secondWidth !== firstWidth || stableWidth !== secondWidth || stableWidth < 1) {
+              delete ins.dataset.adScheduled;
+              return;
+            }
+            if (ins.dataset.adAttempted === "true") return;
+
+            ins.dataset.adAttempted = "true";
+            delete ins.dataset.adScheduled;
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+              ins.dataset.adPushed = "true";
+              pending.delete(ins);
+            } catch (error) {
+              ins.dataset.adPushError = "true";
+              console.warn("تعذر تهيئة وحدة إعلانية:", ins.dataset.adSlot, error);
+            }
+          });
+        });
+      };
+
+      adUnits.forEach(pushWhenReady);
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(() => pending.forEach(pushWhenReady));
+        document.querySelectorAll(".ad-slot").forEach(slot => observer.observe(slot));
+      }
+      window.addEventListener("resize", () => pending.forEach(pushWhenReady), { passive: true });
+
+      const statusObserver = new MutationObserver(records => {
+        records.forEach(record => {
+          const ins = record.target;
+          const slot = ins.closest(".ad-slot");
+          if (slot && ins.getAttribute("data-ad-status") === "unfilled") {
+            slot.dataset.adEmpty = "true";
+          }
+        });
+      });
+      adUnits.forEach(ins => statusObserver.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] }));
     })();
   </script>
 </body>
