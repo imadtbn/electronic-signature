@@ -426,13 +426,13 @@
         const data = getFormData();
         const selectedFields = new Set(Array.from(form.querySelectorAll('input[name="qrField"]:checked')).map(input => input.value));
         document.getElementById("printNameAr").textContent = data.nameAr;
-        document.getElementById("printNameAr").parentElement.hidden = !selectedFields.has("nameAr");
+        document.getElementById("printNameAr").parentElement.hidden = !selectedFields.has("nameAr") || !data.nameAr;
         document.getElementById("printNameLat").textContent = data.nameLat;
-        document.getElementById("printNameLat").parentElement.hidden = !selectedFields.has("nameLat");
+        document.getElementById("printNameLat").parentElement.hidden = !selectedFields.has("nameLat") || !data.nameLat;
         document.getElementById("printPhone").textContent = data.phone;
-        document.getElementById("printPhone").parentElement.hidden = !selectedFields.has("phone");
+        document.getElementById("printPhone").parentElement.hidden = !selectedFields.has("phone") || !data.phone;
         document.getElementById("printEmail").textContent = data.email;
-        document.getElementById("printEmail").parentElement.hidden = !selectedFields.has("email");
+        document.getElementById("printEmail").parentElement.hidden = !selectedFields.has("email") || !data.email;
         document.getElementById("printQr").src = currentQRDataUrl;
         const printSignature = document.getElementById("printSignature");
         const signaturePlaceholder = document.getElementById("printSignaturePlaceholder");
@@ -516,7 +516,7 @@
 
       form.addEventListener("reset", () => {
         invalidateQR(true);
-        refreshQRContentPreview();
+        queueMicrotask(refreshQRContentPreview);
         setStatus("تم مسح الحقول. أدخل البيانات واختر ما تريد تضمينه في الرمز.");
       });
 
@@ -531,7 +531,8 @@
         }
 
         const data = getFormData();
-        if (data.phone && !validatePhone(data.phone)) {
+        const phoneIsSelected = form.querySelector('input[name="qrField"][value="phone"]').checked;
+        if (phoneIsSelected && data.phone && !validatePhone(data.phone)) {
           const phoneInput = document.getElementById("phone");
           phoneInput.setCustomValidity("أدخل رقم هاتف صحيحاً يتكون من 7 إلى 15 رقماً.");
           phoneInput.reportValidity();
