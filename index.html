@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <title>إنشاء كود QR</title>
@@ -10,6 +11,7 @@
       padding: 30px;
       text-align: center;
     }
+
     input {
       margin: 10px;
       padding: 10px;
@@ -18,6 +20,7 @@
       border: 1px solid #ccc;
       font-size: 16px;
     }
+
     button {
       margin: 10px;
       padding: 10px 20px;
@@ -28,20 +31,26 @@
       font-size: 16px;
       cursor: pointer;
     }
+
     #qrcode {
       margin-top: 30px;
     }
   </style>
 </head>
+
 <body>
 
-<h2>🔲 الإمضاء الإليكتروني </h2>
+  <h2>🔲 الإمضاء الإليكتروني </h2>
 
   <form id="qrForm">
     <input type="text" id="name_ar" placeholder="الاسم الكامل (بالعربية)" required><br>
     <input type="text" id="name_lat" placeholder="الاسم الكامل (باللاتينية)" required><br>
+    
+    <!--
     <input type="text" id="nid" placeholder="رقم التعريف الوطني" required><br>
-    <input type="text" id="subscription" placeholder="رقم المكتتب" required><br>
+    <input type="text" id="subscription" placeholder="رقم المكتتب" required><br>    
+    -->
+
     <input type="text" id="phone" placeholder="رقم الهاتف" required><br>
     <input type="email" id="email" placeholder="البريد الإلكتروني" required><br>
 
@@ -67,8 +76,9 @@
         alert("يرجى ملء جميع الحقول");
         return;
       }
+      // ${name_lat}\nرقم التعريف: ${nid}\nرقم المكتتب:
 
-      const data = `الاسم: ${name_ar}\nNom: ${name_lat}\nرقم التعريف: ${nid}\nرقم المكتتب: ${subscription}\nرقم الهاتف: ${phone}\nالبريد: ${email}`;
+      const data = `الاسم: ${name_ar}\nNom:    ${subscription}\nرقم الهاتف: ${phone}\nالبريد: ${email}`;
 
       const qrContainer = document.getElementById("qrcode");
       qrContainer.innerHTML = ""; // تنظيف
@@ -103,4 +113,5 @@
   </script>
 
 </body>
+
 </html>
