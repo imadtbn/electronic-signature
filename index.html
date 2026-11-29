@@ -3,22 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f7f4">
-  <title>إنشاء رمز QR للبيانات الشخصية</title>
-  <meta name="description" content="أنشئ رمز QR لبياناتك الشخصية ومعلومات الاتصال واحفظه بصيغة PNG بسهولة.">
+  <meta name="theme-color" content="#f3f7f4" id="themeColorMeta">
+  <title>إنشاء رمز QR للبيانات الشخصية مجاناً | الإمضاء المرئي</title>
+  <meta name="description" content="أنشئ رمز QR لاسمك ومعلومات الاتصال التي تختارها، وعاين محتواه قبل التنزيل بصيغ PNG وSVG أو PDF. ارسم إمضاءً مرئياً اختيارياً، مع معالجة البيانات داخل المتصفح.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="googlebot" content="index,follow">
+  <link rel="canonical" href="https://imadtbn.github.io/electronic-signature/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:site_name" content="مولّد رمز QR">
+  <meta property="og:title" content="إنشاء رمز QR للبيانات الشخصية مجاناً">
+  <meta property="og:description" content="أنشئ رمز QR مخصصاً واختر البيانات التي تشاركها، مع إمضاء مرئي وتصدير PNG وSVG وPDF.">
+  <meta property="og:url" content="https://imadtbn.github.io/electronic-signature/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="إنشاء رمز QR للبيانات الشخصية مجاناً">
+  <meta name="twitter:description" content="أنشئ رمز QR وعاين البيانات المختارة قبل مشاركتها.">
   <style>
     :root {
       color-scheme: light;
       font-family: Arial, Tahoma, sans-serif;
       background: #f3f7f4;
       color: #172b20;
-      --green: #176b3a;
-      --green-dark: #10532c;
+      --page-bg: #f3f7f4;
+      --surface: #fff;
+      --surface-soft: #f8fbf8;
+      --text: #172b20;
       --muted: #637369;
       --line: #dce7df;
+      --green: #176b3a;
+      --green-dark: #10532c;
     }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #101a14;
+      --surface: #19271e;
+      --surface-soft: #202f25;
+      --text: #edf5ef;
+      --muted: #b4c4b8;
+      --line: #35493b;
+      --green: #78c891;
+      --green-dark: #a0dfb2;
+    }
+    body[data-theme="dark"] { background: var(--page-bg); color: var(--text); }
+    body[data-theme="dark"] .panel,
+    body[data-theme="dark"] .qr-content-preview { background: var(--surface); border-color: var(--line); }
+    body[data-theme="dark"] .field-selection,
+    body[data-theme="dark"] .preview-stage { background: var(--surface-soft); border-color: var(--line); }
+    body[data-theme="dark"] input { background: #142018; color: var(--text); border-color: var(--line); }
+    body[data-theme="dark"] button.secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+    body[data-theme="dark"] button.secondary:hover:not(:disabled) { background: var(--surface-soft); }
+    body[data-theme="dark"] .privacy-note { background: #1b3022; border-color: #385b42; color: #d0e4d5; }
+    body[data-theme="dark"] .brand-mark { background: #243d2b; color: #a0dfb2; }
+    body[data-theme="dark"] #qrContentPreview { color: #d0e4d5; }
+    body[data-theme="dark"] #status { color: #d0e4d5; }
+    body[data-theme="dark"] footer { color: #b4c4b8; }
+    body[data-theme="dark"] .preview-help,
+    body[data-theme="dark"] .empty-state { color: #b4c4b8; }
+    .skip-link { position: absolute; inset-inline-start: 12px; top: -60px; z-index: 20; padding: 10px 14px; border-radius: 8px; background: var(--green); color: #fff; }
+    .skip-link:focus { top: 12px; }
+    .topbar-actions { display: flex; gap: 8px; margin-inline-start: auto; flex-wrap: wrap; }
+    .topbar-actions button { min-height: 40px; padding: 8px 12px; font-size: .82rem; }
+    .topbar-actions button[hidden] { display: none; }
+    :focus-visible { outline: 3px solid #78b98b; outline-offset: 3px; }
     * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 28px 16px 44px; }
+    body { min-height: 100vh; margin: 0; padding: 28px 16px 44px; background: var(--page-bg); color: var(--text); }
     .page { width: min(100%, 980px); margin: 0 auto; }
     .topbar { display: flex; align-items: center; gap: 12px; margin: 0 0 30px; }
     .brand-mark {
@@ -37,7 +87,7 @@
       gap: 20px; align-items: start;
     }
     .panel {
-      min-width: 0; padding: 25px; background: #fff; border: 1px solid var(--line);
+      min-width: 0; padding: 25px; background: var(--surface); border: 1px solid var(--line);
       border-radius: 18px; box-shadow: 0 10px 28px rgb(24 51 33 / 5%);
     }
     .panel-heading { margin: 0 0 5px; font-size: 1.12rem; }
@@ -54,11 +104,11 @@
     input:focus-visible, button:focus-visible {
       outline: 3px solid #a8d9b5; outline-offset: 2px; border-color: var(--green);
     }
-    .field-selection { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8fbf8; }
+    .field-selection { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
     .field-selection legend { padding: 0 5px; font-weight: 800; font-size: .92rem; }
     .field-option { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: .9rem; }
     .field-option input { width: 18px; min-height: 18px; height: 18px; margin: 0; accent-color: var(--green); }
-    .qr-content-preview { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: start; }
+    .qr-content-preview { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-align: start; }
     .qr-content-preview h3 { margin: 0 0 8px; font-size: .9rem; }
     #qrContentPreview { margin: 0; color: #405b48; white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.8 Arial, Tahoma, sans-serif; }
     .legal-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
@@ -82,7 +132,7 @@
     .preview-help { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
     .preview-stage {
       display: grid; place-items: center; min-height: 290px; margin: 22px 0 17px;
-      padding: 18px; border: 1px dashed #cbd8ce; border-radius: 14px; background: #f8fbf8;
+      padding: 18px; border: 1px dashed var(--line); border-radius: 14px; background: var(--surface-soft);
     }
     #qrcode { display: grid; justify-items: center; gap: 10px; width: 100%; overflow-wrap: anywhere; }
     #qrImage { display: block; width: min(256px, 100%); height: auto; image-rendering: pixelated; }
@@ -150,6 +200,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">تجاوز إلى المحتوى الرئيسي</a>
   <div class="page">
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true">QR</div>
@@ -157,15 +208,19 @@
         <div class="brand-name">أدوات البيانات الشخصية</div>
         <div class="brand-caption">إنشاء ومشاركة معلومات الاتصال</div>
       </div>
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="secondary" aria-label="تفعيل الوضع الداكن" aria-pressed="false">الوضع الداكن</button>
+        <button type="button" id="installButton" class="secondary" hidden>تثبيت التطبيق</button>
+      </div>
     </header>
 
     <section class="hero" aria-labelledby="pageTitle">
       <p class="eyebrow">مولّد رمز QR</p>
       <h1 id="pageTitle">حوّل بياناتك إلى رمز QR</h1>
-      <p class="intro">أدخل معلوماتك الشخصية ومعلومات الاتصال، ثم أنشئ رمزاً قابلاً للمسح واحفظه على جهازك بصيغة PNG.</p>
+      <p class="intro">أنشئ رمز QR واختر البيانات التي تريد مشاركتها، ثم عاين المحتوى قبل تنزيله بصيغ PNG وSVG أو PDF. يمكنك أيضاً رسم إمضاء مرئي اختياري، وتتم معالجة بياناتك داخل المتصفح.</p>
     </section>
 
-    <main class="workspace">
+    <main class="workspace" id="mainContent">
       <section class="panel" aria-labelledby="formTitle">
         <h2 class="panel-heading" id="formTitle">بياناتك الشخصية</h2>
         <p class="panel-description">أدخل بيانات الاتصال، ثم اختر بنفسك المعلومات التي تريد تضمينها داخل رمز QR. الحقول غير المحددة لا تدخل في الرمز.</p>
@@ -277,6 +332,19 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js" defer onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js';}else if(this.dataset.fallback==='1'){this.dataset.fallback='2';this.src='https://unpkg.com/qrcode@1.5.1/build/qrcode.min.js';}else{this.onerror=null;window.__qrLibraryLoadFailed=true;}"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "مولّد رمز QR والإمضاء المرئي",
+    "url": "https://imadtbn.github.io/electronic-signature/",
+    "description": "أداة مجانية لإنشاء رمز QR من البيانات التي يختارها المستخدم ورسم إمضاء مرئي وتصدير الملفات محلياً.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ar",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "DZD" }
+  }
+  </script>
   <script>
     (() => {
       "use strict";
@@ -594,6 +662,44 @@
 
       refreshQRContentPreview();
       resizeSignatureCanvas();
+
+      const themeToggle = document.getElementById("themeToggle");
+      const themeColorMeta = document.getElementById("themeColorMeta");
+      themeToggle.addEventListener("click", () => {
+        const dark = document.body.dataset.theme !== "dark";
+        document.body.dataset.theme = dark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        themeToggle.setAttribute("aria-label", dark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن");
+        themeToggle.textContent = dark ? "الوضع الفاتح" : "الوضع الداكن";
+        themeColorMeta.setAttribute("content", dark ? "#101a14" : "#f3f7f4");
+      });
+
+      let deferredInstallPrompt = null;
+      const installButton = document.getElementById("installButton");
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        installButton.hidden = false;
+      });
+      installButton.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installButton.hidden = true;
+      });
+      window.addEventListener("appinstalled", () => {
+        installButton.hidden = true;
+        setStatus("تم تثبيت التطبيق بنجاح.", "success");
+      });
+
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(() => {
+            // The core QR workflow remains available if offline support cannot be registered.
+          });
+        });
+      }
 
       saveButton.addEventListener("click", () => {
         if (!currentQRDataUrl) {
