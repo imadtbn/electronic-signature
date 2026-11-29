@@ -1,3 +1,9 @@
+.skip-link {
+  position: absolute; inset-inline-start: 12px; top: -60px; z-index: 30;
+  padding: 10px 14px; border-radius: 8px; background: var(--shell-green);
+  color: #fff; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
 :root {
   --shell-bg: var(--page-bg, #f3f7f4);
   --shell-surface: var(--surface, #fff);
