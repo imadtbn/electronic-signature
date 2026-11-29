@@ -80,6 +80,41 @@
     .empty-state { max-width: 220px; color: #839188; line-height: 1.7; font-size: .9rem; }
     .empty-icon { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 18px; background: #eaf2ec; color: #62816b; font-size: 1.8rem; }
     .save-button { width: 100%; }
+    .export-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+    .export-actions button { width: 100%; font-size: .88rem; }
+    .signature-panel { margin-top: 20px; text-align: start; }
+    .signature-panel h3 { margin: 0 0 6px; font-size: 1rem; }
+    .signature-panel p { margin: 0 0 12px; color: var(--muted); font-size: .83rem; line-height: 1.7; }
+    #signatureCanvas {
+      display: block; width: 100%; height: 150px; border: 1px solid #cbd8ce;
+      border-radius: 10px; background: #fff; touch-action: none; cursor: crosshair;
+    }
+    .signature-actions { display: flex; gap: 8px; margin-top: 9px; }
+    .signature-actions button { flex: 1; padding-inline: 10px; font-size: .84rem; }
+    .export-sheet { display: none; }
+    @media print {
+      @page { size: A4; margin: 18mm; }
+      body { min-height: auto; padding: 0; background: #fff; color: #172b20; }
+      body * { visibility: hidden !important; }
+      .export-sheet, .export-sheet * { visibility: visible !important; }
+      .export-sheet {
+        display: block !important; position: absolute; inset: 0; width: 100%;
+        padding: 0; color: #172b20; background: #fff; direction: rtl;
+        font-family: Arial, Tahoma, sans-serif;
+      }
+      .export-sheet h1 { margin: 0 0 8px; font-size: 22pt; }
+      .export-sheet .print-intro { margin: 0 0 24px; color: #52665a; line-height: 1.8; }
+      .print-card { padding: 18px; border: 1px solid #dce7df; border-radius: 12px; }
+      .print-fields { display: grid; gap: 12px; margin-bottom: 22px; }
+      .print-field { padding-bottom: 8px; border-bottom: 1px solid #e5ece7; }
+      .print-field strong { display: block; margin-bottom: 4px; color: #52665a; font-size: 10pt; }
+      .print-field span { font-size: 12pt; overflow-wrap: anywhere; }
+      .print-qr { display: block; width: 190px; height: 190px; margin: 12px auto; }
+      .print-signature-wrap { margin-top: 24px; padding-top: 14px; border-top: 1px solid #dce7df; }
+      .print-signature { display: block; max-width: 240px; max-height: 100px; object-fit: contain; }
+      .print-signature-placeholder { color: #718078; font-size: 10pt; }
+      .print-footnote { margin-top: 22px; color: #718078; font-size: 9pt; line-height: 1.7; }
+    }
     .privacy-note {
       display: flex; gap: 11px; margin: 22px 0 0; padding: 14px 16px;
       border: 1px solid #dce9de; border-radius: 12px; background: #edf6ef;
@@ -168,8 +203,42 @@
           </div>
         </div>
         <button type="button" id="saveButton" class="save-button" disabled>حفظ الرمز بصيغة PNG</button>
+        <div class="export-actions" aria-label="خيارات تصدير رمز QR">
+          <button type="button" id="saveSvgButton" class="secondary" disabled>تنزيل SVG</button>
+          <button type="button" id="savePdfButton" class="secondary" disabled>طباعة / حفظ PDF</button>
+        </div>
+
+        <section class="signature-panel" aria-labelledby="signatureTitle">
+          <h3 id="signatureTitle">الإمضاء المرئي (اختياري)</h3>
+          <p>ارسم إمضاءك داخل المساحة باستخدام الفأرة أو اللمس. سيظهر في ملف PDF ويمكن حفظه كصورة PNG.</p>
+          <canvas id="signatureCanvas" aria-label="مساحة رسم الإمضاء" role="img"></canvas>
+          <div class="signature-actions">
+            <button type="button" id="clearSignatureButton" class="secondary">مسح الإمضاء</button>
+            <button type="button" id="saveSignatureButton" class="secondary" disabled>حفظ الإمضاء PNG</button>
+          </div>
+        </section>
       </aside>
     </main>
+
+    <section class="export-sheet" id="exportSheet" aria-hidden="true">
+      <h1>بيانات صاحب الرمز</h1>
+      <p class="print-intro">نسخة قابلة للطباعة تتضمن البيانات التي أدخلها صاحبها ورمز QR والإمضاء المرئي عند توفره.</p>
+      <div class="print-card">
+        <div class="print-fields">
+          <div class="print-field"><strong>الاسم الكامل بالعربية</strong><span id="printNameAr"></span></div>
+          <div class="print-field"><strong>الاسم الكامل باللاتينية</strong><span id="printNameLat" dir="auto"></span></div>
+          <div class="print-field"><strong>رقم الهاتف</strong><span id="printPhone" dir="auto"></span></div>
+          <div class="print-field"><strong>البريد الإلكتروني</strong><span id="printEmail" dir="auto"></span></div>
+        </div>
+        <img id="printQr" class="print-qr" alt="رمز QR للبيانات الشخصية">
+        <div class="print-signature-wrap">
+          <strong>الإمضاء المرئي</strong>
+          <img id="printSignature" class="print-signature" alt="الإمضاء المرئي" hidden>
+          <span id="printSignaturePlaceholder" class="print-signature-placeholder">لم تتم إضافة إمضاء مرئي.</span>
+        </div>
+      </div>
+      <p class="print-footnote">هذا المستند يعرض بيانات ورمز QR وإمضاءً مرئياً اختيارياً، ولا يُعد توقيعاً إلكترونياً رقمياً معتمداً أو دليلاً مستقلاً على هوية الموقّع.</p>
+    </section>
 
     <p class="privacy-note">
       <span class="privacy-icon" aria-hidden="true">ⓘ</span>
@@ -190,13 +259,172 @@
       const status = document.getElementById("status");
       const qrContainer = document.getElementById("qrcode");
       const initialPreview = qrContainer.innerHTML;
+      const saveSvgButton = document.getElementById("saveSvgButton");
+      const savePdfButton = document.getElementById("savePdfButton");
+      const signatureCanvas = document.getElementById("signatureCanvas");
+      const signatureContext = signatureCanvas.getContext("2d");
+      const clearSignatureButton = document.getElementById("clearSignatureButton");
+      const saveSignatureButton = document.getElementById("saveSignatureButton");
       let currentQRDataUrl = "";
+      let currentQRText = "";
       let generationId = 0;
+      let signatureHasInk = false;
+      let isDrawing = false;
+      let lastPoint = null;
 
       function setStatus(message, state) {
         status.textContent = message;
         status.dataset.state = state || "info";
       }
+
+      function downloadDataUrl(dataUrl, filename) {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      function downloadBlob(blob, filename) {
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      }
+
+      function resizeSignatureCanvas() {
+        const rect = signatureCanvas.getBoundingClientRect();
+        const ratio = Math.max(1, window.devicePixelRatio || 1);
+        const previous = signatureHasInk ? signatureCanvas.toDataURL("image/png") : "";
+        signatureCanvas.width = Math.round(rect.width * ratio);
+        signatureCanvas.height = Math.round(rect.height * ratio);
+        signatureContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        signatureContext.lineWidth = 2.4;
+        signatureContext.lineCap = "round";
+        signatureContext.lineJoin = "round";
+        signatureContext.strokeStyle = "#173b27";
+        if (previous) {
+          const image = new Image();
+          image.onload = () => {
+            signatureContext.drawImage(image, 0, 0, rect.width, rect.height);
+          };
+          image.src = previous;
+        }
+      }
+
+      function canvasPoint(event) {
+        const rect = signatureCanvas.getBoundingClientRect();
+        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      }
+
+      signatureCanvas.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        isDrawing = true;
+        lastPoint = canvasPoint(event);
+        signatureCanvas.setPointerCapture(event.pointerId);
+        signatureContext.beginPath();
+        signatureContext.moveTo(lastPoint.x, lastPoint.y);
+      });
+
+      signatureCanvas.addEventListener("pointermove", event => {
+        if (!isDrawing) return;
+        const point = canvasPoint(event);
+        signatureContext.lineTo(point.x, point.y);
+        signatureContext.stroke();
+        lastPoint = point;
+        signatureHasInk = true;
+        saveSignatureButton.disabled = false;
+      });
+
+      function finishSignatureStroke() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        signatureContext.closePath();
+        signatureHasInk = true;
+        saveSignatureButton.disabled = false;
+      }
+
+      signatureCanvas.addEventListener("pointerup", finishSignatureStroke);
+      signatureCanvas.addEventListener("pointercancel", finishSignatureStroke);
+      signatureCanvas.addEventListener("lostpointercapture", finishSignatureStroke);
+
+      clearSignatureButton.addEventListener("click", () => {
+        signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+        signatureHasInk = false;
+        saveSignatureButton.disabled = true;
+        setStatus("تم مسح الإمضاء المرئي.");
+      });
+
+      saveSignatureButton.addEventListener("click", () => {
+        if (!signatureHasInk) return;
+        downloadDataUrl(signatureCanvas.toDataURL("image/png"), "personal-signature.png");
+        setStatus("تم تجهيز صورة الإمضاء بصيغة PNG.", "success");
+      });
+
+      saveSvgButton.addEventListener("click", () => {
+        if (!currentQRText || typeof QRCode === "undefined" || typeof QRCode.toString !== "function") {
+          setStatus("تعذر إنشاء ملف SVG حالياً. أعد إنشاء رمز QR ثم حاول مجدداً.", "error");
+          return;
+        }
+        saveSvgButton.disabled = true;
+        QRCode.toString(currentQRText, {
+          type: "svg",
+          width: 256,
+          margin: 2,
+          errorCorrectionLevel: "M"
+        }, (error, svg) => {
+          saveSvgButton.disabled = false;
+          if (error || !svg) {
+            setStatus("حدث خطأ أثناء تجهيز ملف SVG.", "error");
+            return;
+          }
+          const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+          downloadBlob(svgBlob, "personal-qr-code.svg");
+          setStatus("تم تجهيز رمز QR بصيغة SVG عالية الجودة.", "success");
+        });
+      });
+
+      savePdfButton.addEventListener("click", () => {
+        if (!currentQRDataUrl) {
+          setStatus("أنشئ رمز QR أولاً قبل تجهيز ملف PDF.", "error");
+          return;
+        }
+        const data = getFormData();
+        document.getElementById("printNameAr").textContent = data.nameAr;
+        document.getElementById("printNameLat").textContent = data.nameLat;
+        document.getElementById("printPhone").textContent = data.phone;
+        document.getElementById("printEmail").textContent = data.email;
+        document.getElementById("printQr").src = currentQRDataUrl;
+        const printSignature = document.getElementById("printSignature");
+        const signaturePlaceholder = document.getElementById("printSignaturePlaceholder");
+        if (signatureHasInk) {
+          printSignature.src = signatureCanvas.toDataURL("image/png");
+          printSignature.hidden = false;
+          signaturePlaceholder.hidden = true;
+        } else {
+          printSignature.removeAttribute("src");
+          printSignature.hidden = true;
+          signaturePlaceholder.hidden = false;
+        }
+        setStatus("جارٍ تجهيز المستند. اختر «حفظ كملف PDF» من نافذة الطباعة.", "success");
+        const imagesToWaitFor = [document.getElementById("printQr")];
+        if (signatureHasInk) imagesToWaitFor.push(printSignature);
+        Promise.all(imagesToWaitFor.map(image => {
+          if (typeof image.decode === "function") return image.decode().catch(() => undefined);
+          if (image.complete) return Promise.resolve();
+          return new Promise(resolve => {
+            image.addEventListener("load", resolve, { once: true });
+            image.addEventListener("error", resolve, { once: true });
+          });
+        })).then(() => window.print());
+      });
+
+      window.addEventListener("resize", resizeSignatureCanvas);
 
       function normalizeDigits(value) {
         return value
@@ -222,6 +450,9 @@
         generationId += 1;
         currentQRDataUrl = "";
         saveButton.disabled = true;
+        saveSvgButton.disabled = true;
+        savePdfButton.disabled = true;
+        currentQRText = "";
         generateButton.disabled = false;
         if (showEmptyState) qrContainer.innerHTML = initialPreview;
       }
@@ -287,6 +518,7 @@
             }
 
             currentQRDataUrl = dataUrl;
+            currentQRText = qrText;
             const image = document.createElement("img");
             image.src = dataUrl;
             image.alt = "رمز QR للبيانات التي أدخلتها";
@@ -295,7 +527,9 @@
             image.height = 256;
             qrContainer.replaceChildren(image);
             saveButton.disabled = false;
-            setStatus("تم إنشاء رمز QR بنجاح. أصبح جاهزاً للحفظ.", "success");
+            saveSvgButton.disabled = false;
+            savePdfButton.disabled = false;
+            setStatus("تم إنشاء رمز QR بنجاح. يمكنك تنزيله PNG أو SVG أو تجهيز مستند PDF.", "success");
           });
         } catch (error) {
           if (requestId !== generationId) return;
@@ -304,6 +538,8 @@
         }
       });
 
+      resizeSignatureCanvas();
+
       saveButton.addEventListener("click", () => {
         if (!currentQRDataUrl) {
           setStatus("أنشئ رمز QR أولاً قبل محاولة الحفظ.", "error");
@@ -311,12 +547,7 @@
           return;
         }
 
-        const link = document.createElement("a");
-        link.href = currentQRDataUrl;
-        link.download = "personal-qr-code.png";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        downloadDataUrl(currentQRDataUrl, "personal-qr-code.png");
         setStatus("تم تجهيز ملف PNG للحفظ.", "success");
       });
     })();
