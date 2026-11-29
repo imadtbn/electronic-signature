@@ -248,7 +248,7 @@
     <footer>أداة مجانية لإنشاء رمز QR للبيانات الشخصية</footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/qrcode@1.5.1/build/qrcode.min.js'"></script>
   <script>
     (() => {
       "use strict";
@@ -488,7 +488,7 @@
         }
 
         if (typeof QRCode === "undefined" || typeof QRCode.toDataURL !== "function") {
-          setStatus("تعذر تحميل مكتبة إنشاء QR. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.", "error");
+          setStatus("تعذر تحميل مكتبة QR من المصدرين المتاحين. تحقق من اتصالك بالإنترنت أو جرّب تعطيل حظر المحتوى لهذا الموقع ثم أعد المحاولة.", "error");
           return;
         }
 
