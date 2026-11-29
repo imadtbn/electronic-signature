@@ -107,7 +107,6 @@ body[data-theme="dark"] .site-nav a[aria-current="page"] { background: #263e2d; 
   margin: 24px auto;
   overflow: hidden;
   text-align: center;
-  contain: layout style;
 }
 .ad-slot ins.adsbygoogle {
   display: block;
