@@ -1,117 +1,263 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="UTF-8">
-  <title>إنشاء كود QR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4fdf4">
+  <title>إنشاء رمز QR للبيانات الشخصية</title>
+  <meta name="description" content="أنشئ رمز QR يحتوي على اسمك ومعلومات الاتصال، ثم احفظه على جهازك.">
   <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Tahoma, sans-serif;
+      background: #f4fdf4;
+      color: #183321;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4fdf4;
-      padding: 30px;
-      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
+      display: grid;
+      place-items: start center;
     }
-
+    main {
+      width: min(100%, 560px);
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #dce9de;
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgb(24 51 33 / 8%);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 4vw, 1.8rem); }
+    .intro { margin: 0 0 24px; color: #52665a; line-height: 1.7; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 7px; font-weight: 700; }
     input {
-      margin: 10px;
-      padding: 10px;
-      width: 300px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 16px;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #bdcfc1;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      text-align: start;
     }
-
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid #9bd6aa;
+      outline-offset: 2px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
     button {
-      margin: 10px;
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: none;
-      background-color: #4CAF50;
-      color: white;
-      font-size: 16px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 9px;
+      background: #238343;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
       cursor: pointer;
     }
-
+    button.secondary { background: #e8f2ea; color: #205b32; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #status { min-height: 1.5em; margin: 16px 0 0; color: #405b48; line-height: 1.6; }
+    #status[data-state="error"] { color: #b42318; }
     #qrcode {
-      margin-top: 30px;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      overflow-wrap: anywhere;
+    }
+    #qrImage { display: block; width: min(256px, 100%); height: auto; image-rendering: pixelated; }
+    .privacy-note {
+      margin: 22px 0 0;
+      padding: 12px;
+      border-radius: 9px;
+      background: #f1f7f2;
+      color: #52665a;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    @media (max-width: 480px) {
+      body { padding: 16px 10px; }
+      main { padding: 20px 16px; }
+      .actions { display: grid; }
+      button { width: 100%; }
     }
   </style>
 </head>
-
 <body>
+  <main>
+    <h1>إنشاء رمز QR للبيانات الشخصية</h1>
+    <p class="intro">أدخل بياناتك لإنشاء رمز QR يمكنك حفظه ومشاركته.</p>
 
-  <h2>🔲 الإمضاء الإليكتروني </h2>
+    <form id="qrForm" novalidate>
+      <label for="name_ar">
+        الاسم الكامل بالعربية
+        <input type="text" id="name_ar" name="name_ar" autocomplete="name" maxlength="100" required>
+      </label>
 
-  <form id="qrForm">
-    <input type="text" id="name_ar" placeholder="الاسم الكامل (بالعربية)" required><br>
-    <input type="text" id="name_lat" placeholder="الاسم الكامل (باللاتينية)" required><br>
-    
-    <!--
-    <input type="text" id="nid" placeholder="رقم التعريف الوطني" required><br>
-    <input type="text" id="subscription" placeholder="رقم المكتتب" required><br>    
-    -->
+      <label for="name_lat">
+        الاسم الكامل باللاتينية
+        <input type="text" id="name_lat" name="name_lat" autocomplete="name" maxlength="100" dir="auto" required>
+      </label>
 
-    <input type="text" id="phone" placeholder="رقم الهاتف" required><br>
-    <input type="email" id="email" placeholder="البريد الإلكتروني" required><br>
+      <label for="phone">
+        رقم الهاتف
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+213..." required>
+      </label>
 
-    <button type="button" onclick="generateQR()">📄 توليد الكود</button>
-    <button type="button" onclick="saveQR()">💾 حفظ الكود</button>
-  </form>
+      <label for="email">
+        البريد الإلكتروني
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="254" dir="ltr" required>
+      </label>
 
-  <div id="qrcode"></div>
+      <div class="actions">
+        <button type="submit" id="generateButton">إنشاء رمز QR</button>
+        <button type="button" id="saveButton" class="secondary" disabled>حفظ الرمز بصيغة PNG</button>
+      </div>
+    </form>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="qrcode" aria-label="معاينة رمز QR"></div>
+
+    <p class="privacy-note">
+      تنبيه الخصوصية: يتضمن الرمز البيانات التي أدخلتها، ويمكن لمن يمسحه الاطلاع عليها.
+      تتم عملية الإنشاء في متصفحك ولا يرسل هذا النموذج بياناتك إلى خادم الموقع.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
   <script>
-    let currentQR;
+    (() => {
+      "use strict";
 
-    function generateQR() {
-      const name_ar = document.getElementById("name_ar").value.trim();
-      const name_lat = document.getElementById("name_lat").value.trim();
-      const nid = document.getElementById("nid").value.trim();
-      const subscription = document.getElementById("subscription").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-
-      if (!name_ar || !name_lat || !nid || !subscription || !phone || !email) {
-        alert("يرجى ملء جميع الحقول");
-        return;
-      }
-      // ${name_lat}\nرقم التعريف: ${nid}\nرقم المكتتب:
-
-      const data = `الاسم: ${name_ar}\nNom:    ${subscription}\nرقم الهاتف: ${phone}\nالبريد: ${email}`;
-
+      const form = document.getElementById("qrForm");
+      const generateButton = document.getElementById("generateButton");
+      const saveButton = document.getElementById("saveButton");
+      const status = document.getElementById("status");
       const qrContainer = document.getElementById("qrcode");
-      qrContainer.innerHTML = ""; // تنظيف
+      let currentQRDataUrl = "";
 
-      QRCode.toDataURL(data, { width: 256, margin: 2 }, function (err, url) {
-        if (err) {
-          console.error(err);
-          alert("حدث خطأ أثناء توليد الكود");
+      function setStatus(message, state) {
+        status.textContent = message;
+        status.dataset.state = state || "info";
+      }
+
+      function normalizeDigits(value) {
+        return value
+          .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660))
+          .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 0x06F0));
+      }
+
+      function getFormData() {
+        return {
+          nameAr: document.getElementById("name_ar").value.trim(),
+          nameLat: document.getElementById("name_lat").value.trim(),
+          phone: normalizeDigits(document.getElementById("phone").value.trim()),
+          email: document.getElementById("email").value.trim()
+        };
+      }
+
+      function validatePhone(phone) {
+        const compactPhone = phone.replace(/[\s().-]/g, "");
+        return /^\+?[0-9]{7,15}$/.test(compactPhone);
+      }
+
+      function invalidateQR() {
+        currentQRDataUrl = "";
+        saveButton.disabled = true;
+        qrContainer.replaceChildren();
+      }
+
+      form.addEventListener("input", () => {
+        invalidateQR();
+        setStatus("تم تعديل البيانات. أنشئ الرمز مجدداً لحفظ النسخة المحدّثة.");
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        invalidateQR();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          setStatus("يرجى مراجعة الحقول المطلوبة وصحة البريد الإلكتروني.", "error");
           return;
         }
 
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = "QR Code";
-        img.id = "qrImage";
-        qrContainer.appendChild(img);
+        const data = getFormData();
+        if (!validatePhone(data.phone)) {
+          document.getElementById("phone").setCustomValidity("أدخل رقم هاتف صحيحاً يتكون من 7 إلى 15 رقماً.");
+          document.getElementById("phone").reportValidity();
+          document.getElementById("phone").setCustomValidity("");
+          setStatus("رقم الهاتف غير صحيح. استخدم 7 إلى 15 رقماً، ويمكن إضافة مفتاح الدولة.", "error");
+          return;
+        }
+
+        if (typeof QRCode === "undefined" || typeof QRCode.toDataURL !== "function") {
+          setStatus("تعذر تحميل مكتبة إنشاء QR. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.", "error");
+          return;
+        }
+
+        const qrText = [
+          "الاسم: " + data.nameAr,
+          "Nom: " + data.nameLat,
+          "رقم الهاتف: " + data.phone,
+          "البريد الإلكتروني: " + data.email
+        ].join("\n");
+
+        generateButton.disabled = true;
+        setStatus("جارٍ إنشاء الرمز…");
+
+        try {
+          QRCode.toDataURL(qrText, {
+            width: 256,
+            margin: 2,
+            errorCorrectionLevel: "M"
+          }, (error, dataUrl) => {
+            generateButton.disabled = false;
+
+            if (error || !dataUrl) {
+              setStatus("حدث خطأ أثناء إنشاء الرمز. حاول مرة أخرى.", "error");
+              return;
+            }
+
+            currentQRDataUrl = dataUrl;
+            const image = document.createElement("img");
+            image.src = dataUrl;
+            image.alt = "رمز QR للبيانات التي أدخلتها";
+            image.id = "qrImage";
+            image.width = 256;
+            image.height = 256;
+            qrContainer.replaceChildren(image);
+            saveButton.disabled = false;
+            setStatus("تم إنشاء رمز QR بنجاح. يمكنك الآن حفظه بصيغة PNG.", "success");
+          });
+        } catch (error) {
+          generateButton.disabled = false;
+          setStatus("تعذر إنشاء الرمز بسبب خطأ غير متوقع. حاول مرة أخرى.", "error");
+        }
       });
-    }
 
-    function saveQR() {
-      const img = document.getElementById("qrImage");
-      if (!img) {
-        alert("يرجى توليد الكود أولاً");
-        return;
-      }
+      saveButton.addEventListener("click", () => {
+        if (!currentQRDataUrl) {
+          setStatus("أنشئ رمز QR أولاً قبل محاولة الحفظ.", "error");
+          saveButton.disabled = true;
+          return;
+        }
 
-      const link = document.createElement("a");
-      link.href = img.src;
-      link.download = "qr_code.png";
-      link.click();
-    }
+        const link = document.createElement("a");
+        link.href = currentQRDataUrl;
+        link.download = "personal-qr-code.png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setStatus("تم تجهيز ملف PNG للحفظ.");
+      });
+    })();
   </script>
-
 </body>
-
 </html>
