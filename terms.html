@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="شروط الاستخدام | مولّد رمز QR">
   <meta name="twitter:description" content="ضوابط استخدام أداة QR والإمضاء المرئي وحدودها.">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5656416032906373" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./assets/css/site-shell.css">
   <style>
     :root { font-family: Arial, Tahoma, sans-serif; color: #172b20; background: #f3f7f4; line-height: 1.9; }
@@ -54,6 +55,14 @@
       <h1 id="pageTitle">شروط الاستخدام</h1>
       <p>اقرأ ضوابط استخدام مولّد QR والإمضاء المرئي، ومسؤولياتك عند إنشاء الرموز أو مشاركة البيانات والملفات الناتجة.</p>
     </section>
+    <div class="ad-slot ad-slot-top" aria-label="إعلان">
+      <ins class="adsbygoogle"
+        style="display:block;width:100%"
+        data-ad-client="ca-pub-5656416032906373"
+        data-ad-slot="3143411927"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+    </div>
     <main class="legal-page" id="mainContent">
       <p>تاريخ آخر تحديث: 29 نوفمبر 2026.</p>
       <h2>1. طبيعة الأداة</h2>
@@ -71,9 +80,19 @@
       <p>تُقدّم الأداة كما هي، وقد تتأثر بتوافق المتصفح أو توفر مكتبة QR أو موارد الطرف الثالث. لا نقدم ضماناً قانونياً أو تقنياً بأن كل رمز سيُقرأ على جميع الأجهزة.</p>
       <h2>5. الاستخدام غير المسموح</h2>
       <p>يُمنع استخدام الأداة لإنشاء رموز مضللة أو انتحال هوية الآخرين أو نشر بياناتهم دون حق أو لأي نشاط مخالف للقانون.</p>
-      <h2>6. التعديلات</h2>
+      <h2>6. الإعلانات والروابط الخارجية</h2>
+      <p>قد تتضمن الصفحات إعلانات أو روابط إلى خدمات تابعة لجهات خارجية. تخضع تلك الخدمات لسياساتها وشروطها الخاصة، ولا يتحكم الموقع في محتواها أو ممارساتها.</p>
+      <h2>7. التعديلات</h2>
       <p>قد تتغير الأداة أو هذه الشروط عند الحاجة. استمرار استخدامك للأداة بعد نشر التحديث يعني اطلاعك على النسخة المنشورة.</p>
     </main>
+    <div class="ad-slot ad-slot-bottom" aria-label="إعلان">
+      <ins class="adsbygoogle"
+        style="display:block;width:100%"
+        data-ad-format="fluid"
+        data-ad-layout-key="-fr+57+4a-dc+8g"
+        data-ad-client="ca-pub-5656416032906373"
+        data-ad-slot="7867079394"></ins>
+    </div>
     <footer class="site-footer">
       <section aria-labelledby="footerAbout">
         <h2 id="footerAbout">عن الأداة</h2>
@@ -95,5 +114,65 @@
       <div class="site-footer-bottom">© 2026 مولّد QR والإمضاء المرئي. جميع الحقوق محفوظة.</div>
     </footer>
   </div>
+
+
+  <script>
+    (() => {
+      const adUnits = Array.from(document.querySelectorAll(".ad-slot .adsbygoogle"));
+      if (!adUnits.length) return;
+
+      const pending = new Set(adUnits);
+      const pushWhenReady = ins => {
+        if (!pending.has(ins) || ins.dataset.adAttempted === "true" || ins.dataset.adScheduled === "true") return;
+        const slot = ins.closest(".ad-slot");
+        if (!slot || !slot.isConnected || slot.getClientRects().length === 0) return;
+
+        const firstWidth = Math.floor(slot.getBoundingClientRect().width);
+        if (firstWidth < 1) return;
+        ins.dataset.adScheduled = "true";
+
+        requestAnimationFrame(() => {
+          const secondWidth = Math.floor(slot.getBoundingClientRect().width);
+          requestAnimationFrame(() => {
+            const stableWidth = Math.floor(slot.getBoundingClientRect().width);
+            if (secondWidth !== firstWidth || stableWidth !== secondWidth || stableWidth < 1) {
+              delete ins.dataset.adScheduled;
+              return;
+            }
+            if (ins.dataset.adAttempted === "true") return;
+
+            ins.dataset.adAttempted = "true";
+            delete ins.dataset.adScheduled;
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+              ins.dataset.adPushed = "true";
+              pending.delete(ins);
+            } catch (error) {
+              ins.dataset.adPushError = "true";
+              console.warn("تعذر تهيئة وحدة إعلانية:", ins.dataset.adSlot, error);
+            }
+          });
+        });
+      };
+
+      adUnits.forEach(pushWhenReady);
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(() => pending.forEach(pushWhenReady));
+        document.querySelectorAll(".ad-slot").forEach(slot => observer.observe(slot));
+      }
+      window.addEventListener("resize", () => pending.forEach(pushWhenReady), { passive: true });
+
+      const statusObserver = new MutationObserver(records => {
+        records.forEach(record => {
+          const ins = record.target;
+          const slot = ins.closest(".ad-slot");
+          if (slot && ins.getAttribute("data-ad-status") === "unfilled") {
+            slot.dataset.adEmpty = "true";
+          }
+        });
+      });
+      adUnits.forEach(ins => statusObserver.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] }));
+    })();
+  </script>
 </body>
 </html>
