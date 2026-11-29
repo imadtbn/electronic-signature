@@ -110,6 +110,7 @@
     </footer>
   </div>
 
+
   <script>
     (() => {
       const adUnits = Array.from(document.querySelectorAll(".ad-slot .adsbygoogle"));
@@ -117,21 +118,26 @@
 
       const pending = new Set(adUnits);
       const pushWhenReady = ins => {
-        if (!pending.has(ins) || ins.dataset.adAttempted === "true") return;
+        if (!pending.has(ins) || ins.dataset.adAttempted === "true" || ins.dataset.adScheduled === "true") return;
         const slot = ins.closest(".ad-slot");
         if (!slot || !slot.isConnected || slot.getClientRects().length === 0) return;
 
         const firstWidth = Math.floor(slot.getBoundingClientRect().width);
         if (firstWidth < 1) return;
+        ins.dataset.adScheduled = "true";
 
         requestAnimationFrame(() => {
           const secondWidth = Math.floor(slot.getBoundingClientRect().width);
           requestAnimationFrame(() => {
             const stableWidth = Math.floor(slot.getBoundingClientRect().width);
-            if (secondWidth < 1 || stableWidth !== secondWidth) return;
+            if (secondWidth !== firstWidth || stableWidth !== secondWidth || stableWidth < 1) {
+              delete ins.dataset.adScheduled;
+              return;
+            }
             if (ins.dataset.adAttempted === "true") return;
 
             ins.dataset.adAttempted = "true";
+            delete ins.dataset.adScheduled;
             try {
               (window.adsbygoogle = window.adsbygoogle || []).push({});
               ins.dataset.adPushed = "true";
@@ -146,16 +152,13 @@
 
       adUnits.forEach(pushWhenReady);
       if ("ResizeObserver" in window) {
-        const observer = new ResizeObserver(() => {
-          pending.forEach(pushWhenReady);
-        });
+        const observer = new ResizeObserver(() => pending.forEach(pushWhenReady));
         document.querySelectorAll(".ad-slot").forEach(slot => observer.observe(slot));
       }
       window.addEventListener("resize", () => pending.forEach(pushWhenReady), { passive: true });
 
       const statusObserver = new MutationObserver(records => {
         records.forEach(record => {
-          if (record.type !== "attributes" || record.attributeName !== "data-ad-status") return;
           const ins = record.target;
           const slot = ins.closest(".ad-slot");
           if (slot && ins.getAttribute("data-ad-status") === "unfilled") {
