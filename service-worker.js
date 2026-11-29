@@ -1,9 +1,10 @@
-const CACHE_NAME = "electronic-signature-shell-v1";
+const CACHE_NAME = "electronic-signature-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./privacy.html",
   "./terms.html",
+  "./assets/css/site-shell.css",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
