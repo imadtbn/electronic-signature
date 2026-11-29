@@ -411,8 +411,17 @@
           printSignature.hidden = true;
           signaturePlaceholder.hidden = false;
         }
-        setStatus("اختر «حفظ كملف PDF» من نافذة الطباعة لحفظ المستند.", "success");
-        window.print();
+        setStatus("جارٍ تجهيز المستند. اختر «حفظ كملف PDF» من نافذة الطباعة.", "success");
+        const imagesToWaitFor = [document.getElementById("printQr")];
+        if (signatureHasInk) imagesToWaitFor.push(printSignature);
+        Promise.all(imagesToWaitFor.map(image => {
+          if (typeof image.decode === "function") return image.decode().catch(() => undefined);
+          if (image.complete) return Promise.resolve();
+          return new Promise(resolve => {
+            image.addEventListener("load", resolve, { once: true });
+            image.addEventListener("error", resolve, { once: true });
+          });
+        })).then(() => window.print());
       });
 
       window.addEventListener("resize", resizeSignatureCanvas);
