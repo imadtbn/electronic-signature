@@ -99,3 +99,23 @@ body[data-theme="dark"] .site-nav a[aria-current="page"] { background: #263e2d; 
 @media (prefers-reduced-motion: reduce) {
   .site-nav a { transition: none; }
 }
+.ad-slot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 24px auto;
+  overflow: hidden;
+  text-align: center;
+}
+.ad-slot ins.adsbygoogle {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+.ad-slot[data-ad-empty="true"] { display: none; }
+@media (max-width: 480px) {
+  .ad-slot { margin-block: 18px; }
+}
